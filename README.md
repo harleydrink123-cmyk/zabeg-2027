@@ -40,10 +40,11 @@ npm run test:sql
 
 После деплоя доступны:
 
-- боевой сайт: `https://<username>.github.io/zabeg-2027/`
-- демо: `https://<username>.github.io/zabeg-2027/?demo=1#/`
-- демо-админка: `https://<username>.github.io/zabeg-2027/?demo=1#/admin` (пароль `admin`)
-- боевая админка: `https://<username>.github.io/zabeg-2027/#/admin`
+- боевой сайт: `https://harleydrink123-cmyk.github.io/zabeg-2027/`
+- демо: `https://harleydrink123-cmyk.github.io/zabeg-2027/?demo=1#/`
+- демо-админка: `https://harleydrink123-cmyk.github.io/zabeg-2027/?demo=1#/admin` (пароль `admin`)
+- боевая админка: `https://harleydrink123-cmyk.github.io/zabeg-2027/#/admin`
+- прокси Supabase: `https://zabeg-2027-proxy.netlify.app/sb`
 
 ---
 
