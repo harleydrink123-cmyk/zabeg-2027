@@ -1,6 +1,7 @@
 node_modules/
 dist/
 qa-shots/
+.netlify/
 .env
 .env.local
 .env.*.local
@@ -11,3 +12,6 @@ Thumbs.db
 supabase/tests/last-run.log
 backups/
 Пароли.txt
+
+# Local Netlify folder
+.netlify
