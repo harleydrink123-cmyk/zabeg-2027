@@ -1,0 +1,38 @@
+{
+  "name": "zabeg-2027",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Забег 2027 — год личных рекордов: цели коллег и прогресс на беговой дорожке",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test:sql": "node scripts/pglite-test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/unbounded": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

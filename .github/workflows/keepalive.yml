@@ -1,0 +1,33 @@
+name: Supabase keep-alive
+
+# Бесплатный проект Supabase засыпает после недели без запросов.
+# Этот пинг раз в день не даёт ему уснуть во время игры.
+# Если секреты не заданы, workflow просто завершится без ошибки.
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Supabase secrets are not configured; skipping."
+            exit 0
+          fi
+          curl --fail --silent --show-error \
+            --request POST \
+            "$SUPABASE_URL/rest/v1/rpc/get_public_bootstrap" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" \
+            --data '{}' \
+            > /dev/null
+          echo "Supabase is awake."

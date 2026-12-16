@@ -1,0 +1,13 @@
+node_modules/
+dist/
+qa-shots/
+.env
+.env.local
+.env.*.local
+*.local
+npm-debug.log*
+.DS_Store
+Thumbs.db
+supabase/tests/last-run.log
+backups/
+Пароли.txt
