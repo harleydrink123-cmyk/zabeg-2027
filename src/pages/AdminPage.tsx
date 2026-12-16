@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useId, useState, type FormEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+} from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -46,6 +53,8 @@ export function AdminPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [passwordUnlocked, setPasswordUnlocked] = useState(false);
+  const passwordRef = useRef<HTMLInputElement>(null);
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [tab, setTab] = useState<TabId>('overview');
@@ -96,6 +105,26 @@ export function AdminPage() {
     void init();
   }, [init]);
 
+  // Не даём браузерному менеджеру паролей подставлять сохранённый пароль:
+  // до первого фокуса поле только для чтения, и таймеры дополнительно чистят
+  // возможное автозаполнение.
+  useEffect(() => {
+    if (session) return;
+    if (!passwordUnlocked) {
+      const clearAutofill = () => {
+        if (!passwordUnlocked && passwordRef.current) {
+          passwordRef.current.value = '';
+        }
+      };
+      clearAutofill();
+      const timers = [120, 450, 1000, 1800].map((ms) =>
+        window.setTimeout(clearAutofill, ms),
+      );
+      return () => timers.forEach((id) => window.clearTimeout(id));
+    }
+    return undefined;
+  }, [session, checking, passwordUnlocked]);
+
   const handleLogin = async (event: FormEvent) => {
     event.preventDefault();
     setAuthError(null);
@@ -114,6 +143,7 @@ export function AdminPage() {
       setSession(current);
       setAccess(true);
       setPassword('');
+      setPasswordUnlocked(false);
       await loadData();
     } catch (err) {
       setAuthError(getErrorMessage(err));
@@ -132,6 +162,8 @@ export function AdminPage() {
     setAccess(null);
     setData(null);
     setAuthError(null);
+    setPassword('');
+    setPasswordUnlocked(false);
     setTab('overview');
   };
 
@@ -170,7 +202,11 @@ export function AdminPage() {
             <Link to="/" className="btn btn--ghost btn--sm"><ArrowLeft size={14} /> На сайт</Link>
           </div>
 
-          <form className="card admin-auth__card" onSubmit={(event) => void handleLogin(event)}>
+          <form
+            className="card admin-auth__card"
+            autoComplete="off"
+            onSubmit={(event) => void handleLogin(event)}
+          >
             <span className="eyebrow">Вход</span>
             <h2>Админка «Забега {new Date().getFullYear() + 1}»</h2>
             <p className="admin-muted">Используйте email и пароль администратора из Supabase Auth.</p>
@@ -180,7 +216,8 @@ export function AdminPage() {
                 id={`${fieldId}-email`}
                 className="input"
                 type="email"
-                autoComplete="username"
+                name="zabeg-admin-email"
+                autoComplete="off"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 required
@@ -190,10 +227,15 @@ export function AdminPage() {
               <label htmlFor={`${fieldId}-password`}>Пароль</label>
               <div className="password-field">
                 <input
+                  ref={passwordRef}
                   id={`${fieldId}-password`}
                   className="input"
                   type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
+                  name="zabeg-admin-pass"
+                  autoComplete="new-password"
+                  readOnly={!passwordUnlocked}
+                  onFocus={() => setPasswordUnlocked(true)}
+                  onPointerDown={() => setPasswordUnlocked(true)}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   required
